@@ -54,14 +54,120 @@
                                             <article>
                                                 <header class="flex flex-col">
                                                     <h1 class="mt-6 text-4xl font-bold tracking-tight text-zinc-100 sm:text-5xl">Lean + G&#246;del's Incompleteness</h1>
-                                                    <time datetime="2026-09-07" class="order-first flex items-center text-base text-zinc-500">
+                                                    <time datetime="2026-09-10" class="order-first flex items-center text-base text-zinc-500">
                                                         <span class="h-4 w-0.5 rounded-full bg-zinc-500"></span>
-                                                        <span class="ml-3">September 2026</span>
+                                                        <span class="ml-3">September 10, 2026</span>
                                                     </time>
                                                     <p class="my-5 text-zinc-400 font-bold">I wanted to understand Lean, so I'm using G&#246;del's incompleteness theorems as the vehicle to learn it.</p>
                                                 </header>
                                                 <div class="mt-4 prose prose-invert prose-a:text-emerald-500 prose-gray" data-mdx-content="true">
-                                                    <p>placeholder</p>
+                                                    <p>I wanted to understand Lean, so I'm using G&#246;del's incompleteness theorems as the vehicle to learn it. This post is a beginner-friendly status update on where the formalization stands.</p>
+
+                                                    <h2>What are we even doing?</h2>
+
+                                                    <p>G&#246;del's incompleteness theorems say two famous things:</p>
+
+                                                    <ol>
+                                                        <li><strong>First theorem:</strong> any consistent system strong enough to do arithmetic can't prove or disprove some true statements about itself.</li>
+                                                        <li><strong>Second theorem:</strong> such a system can't prove its own consistency.</li>
+                                                    </ol>
+
+                                                    <p>We're writing a <strong>machine-checked proof</strong> of these in <strong>Lean 4</strong>, a proof assistant. Think of Lean as a programming language where you write theorems and Lean checks that your reasoning is airtight. No holes, no hand-waving — every step has to be justified.</p>
+
+                                                    <h2>The plan</h2>
+
+                                                    <p>The formalization is broken into phases. Here's what we have so far and what's still to do.</p>
+
+                                                    <h3>&#x2713; Complete: The language layer</h3>
+
+                                                    <p>Before you can talk about arithmetic or provability, you need a language to talk <em>in</em>. We built that as Lean types:</p>
+
+                                                    <ul>
+                                                        <li><strong>Terms</strong> (<code>Term.lean</code>): numbers, variables, <code>+</code>, <code>&#215;</code>, successor. A term like <code>succ(succ(zero))</code> represents the number 2.</li>
+                                                        <li><strong>Formulas</strong> (<code>Syntax.lean</code>): equations <code>t = u</code>, comparisons <code>t &lt; u</code>, and all the logical connectives (<code>and</code>, <code>or</code>, <code>not</code>, <code>if...then</code>, <code>forall</code>, <code>exists</code>).</li>
+                                                        <li><strong>Variable binding</strong> uses <strong>de Bruijn indices</strong>: instead of naming variables (<code>x</code>, <code>y</code>, <code>z</code>), we refer to them by how many binders away they are. <code>var 0</code> is the innermost bound variable; <code>var 1</code> is the next one out, etc. This makes substitution simple and unambiguous.</li>
+                                                    </ul>
+
+                                                    <p>We fixed a subtle bug in the substitution function (it was capturing the wrong variable under quantifiers) and rewrote it as a clean <code>substN</code> that handles the de Bruijn bookkeeping correctly.</p>
+
+                                                    <h3>&#x2713; Complete: The deduction system</h3>
+
+                                                    <p><code>Deduction.lean</code> defines what it means to <em>prove</em> something. We use a Hilbert-style system — a small set of axiom schemas and one rule (modus ponens). The whole thing is an inductive type <code>Proof &#915; &#966;</code>, meaning "here is a proof of formula &#966; from assumptions &#915;."</p>
+
+                                                    <p>We fixed an unsound generalization rule: the original <code>allIntro</code> let you prove <code>&#8704;x. x = 0</code> from <code>x = 0</code>, which is obviously wrong. The replacement <code>allGen</code> only generalizes when the assumptions don't depend on the variable, which is the correct logical rule.</p>
+
+                                                    <h3>&#x2713; Complete: Peano arithmetic (PA)</h3>
+
+                                                    <p><code>PA.lean</code> encodes the Peano axioms — the basic rules of arithmetic (<code>0 + x = x</code>, <code>S(x) &#215; y = x &#215; y + y</code>, etc.) plus the induction schema. Induction says: if a property holds for 0 and holds for <code>n</code> implies it holds for <code>n + 1</code>, then it holds for all <code>n</code>. This is what makes PA powerful enough to be incomplete.</p>
+
+                                                    <h3>&#x2713; Complete: G&#246;del numbering</h3>
+
+                                                    <p><code>Coding.lean</code> assigns a unique natural number to every term, formula, and eventually every proof. This is the arithmetization trick: once every syntactic object has a number, we can talk about provability <em>inside</em> arithmetic itself. We use a standard prime-power encoding (like <code>2&#8319; &#215; 3&#8319;</code> for pairs).</p>
+
+                                                    <h3>&#9888; In progress: Semantics (this is what we're working on now)</h3>
+
+                                                    <p>We're building <code>Semantics.lean</code> — the layer that gives formulas their <strong>meaning</strong>. A formula like <code>succ(zero) + zero = succ(zero)</code> should be <em>true</em> (because 1 + 0 = 1). We define:</p>
+
+                                                    <ul>
+                                                        <li><code>Term.eval v t</code> — evaluate a term to a natural number, given a valuation <code>v</code> (an assignment of numbers to free variables).</li>
+                                                        <li><code>Formula.Eval v &#966;</code> — whether formula &#966; is true in that valuation.</li>
+                                                        <li><code>Models &#915; v</code> — valuation <code>v</code> satisfies all axioms in theory &#915;.</li>
+                                                    </ul>
+
+                                                    <p>Once semantics is working, we'll prove <strong>soundness</strong>: every provable formula is true in the standard model &#8469;. This is a fundamental sanity check — without it, the proof system could be inconsistent and the whole project would be meaningless.</p>
+
+                                                    <h3>&#9633; TODO: The real heart — arithmetization</h3>
+
+                                                    <p>This is where it gets really interesting. We need to build an <strong>object-level provability predicate</strong> <code>Prov(x)</code> — a formula of arithmetic that says "the formula with G&#246;del number <code>x</code> is provable in PA." Constructing this requires:
+
+                                                    <ul>
+                                                        <li>The <strong>&#946;-function</strong> (G&#246;del's sequence encoding trick), which lets you represent finite sequences of numbers inside arithmetic.</li>
+                                                        <li>Object-level definitions of syntactic predicates: "is a term", "is a formula", "is a proof", "is an axiom of PA."</li>
+                                                        <li>The <strong>representability theorem</strong>: every computable function/predicate can be expressed as an arithmetic formula that PA can handle.</li>
+                                                    </ul>
+
+                                                    <p>This is the hardest and most rewarding part — it's where the magic of "the system talks about itself" happens.</p>
+
+                                                    <h3>&#9633; TODO: Fixed-point lemma, incompleteness theorems</h3>
+
+                                                    <p>Once we have <code>Prov(x)</code>, we can build the G&#246;del sentence <code>G</code> that says "G is not provable." The fixed-point (diagonal) lemma constructs this self-referential formula mechanically. Then:</p>
+
+                                                    <ul>
+                                                        <li><strong>First theorem:</strong> if PA is consistent, <code>G</code> is neither provable nor refutable.</li>
+                                                        <li><strong>Second theorem:</strong> if PA is consistent, PA can't prove its own consistency (<code>Cons(PA)</code>).</li>
+                                                    </ul>
+
+                                                    <p>The skeleton for these is already in place; the proofs are the <code>sorry</code> placeholders we'll fill in last.</p>
+
+                                                    <hr>
+
+                                                    <h2>Why am I writing about this mid-project?</h2>
+
+                                                    <p>Because the formalization process itself is interesting. Here's a concrete example of what goes wrong when you're not careful, which might help explain why proof assistants are valuable.</p>
+
+                                                    <h3>Bug we caught: the substitution function</h3>
+
+                                                    <p>Our original <code>Formula.subst</code> had this code for going under a quantifier:</p>
+
+                                                    <pre><code>| all &#966;     => all (&#966;.subst (s.lift 0))</code></pre>
+
+                                                    <p>Looks plausible, right? "To substitute into <code>&#8704;x. &#966;</code>, first lift <code>s</code> by 1 (to skip over the bound variable), then substitute into the body." But this is wrong — the original code replaced variable <code>0</code> in the body, but under the quantifier, variable <code>0</code> is the <em>bound</em> variable, not the free one you intended to substitute for.</p>
+
+                                                    <p>The correct version is <code>substN n s</code>, which targets the <code>n</code>-th outermost free variable and shifts higher variables down accordingly. Under a quantifier, it increments <code>n</code> to account for the new bound variable at position 0:</p>
+
+                                                    <pre><code>| all &#966;     => all (substN (n + 1) (s.lift 0) &#966;)</code></pre>
+
+                                                    <p>This kind of off-by-one is exactly what proof assistants catch. In a paper proof, you'd say "substitute appropriately" and move on. In Lean, you have to write the actual recursive function — and if it's wrong, Lean won't accept your later proofs that rely on it.</p>
+
+                                                    <hr>
+
+                                                    <h2>What's next?</h2>
+
+                                                    <p>Finish <code>Semantics.lean</code> (soundness), then build the arithmetization. The provability predicate <code>Prov(x)</code> is the big milestone — once that compiles, the incompleteness theorems themselves are conceptually straightforward (though still a lot of Lean code).</p>
+
+                                                    <p>I'll write the next post when we hit that milestone. If you want to follow along, the code lives at <a href="https://github.com/zackelmet/zackelmet.github.io/tree/master/Posts/Lean-Godel-Incompleteness">github.com/zackelmet</a>. Suggestions, corrections, and "you're doing this the hard way" comments are all welcome.</p>
+
+                                                    <p>&mdash; Zack</p>
                                                 </div>
                                             </article>
                                         </div>
