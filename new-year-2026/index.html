@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>HAPPY NEW YEAR!!!1! ✨🐾 Alina + Cookie's 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="A super official look back at 2026 starring Alina 'Puppy' Nolte and Cookie the maltipoo." />
+<style>
+  :root{
+    --pink:#ff4fd8; --cyan:#00f0ff; --lime:#9dff00; --yeller:#ffe600;
+    --purple:#7a00ff; --hot:#ff008c; --ink:#12002e; --panel:#fff;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family:"Comic Sans MS","Comic Sans","Chalkboard SE","Trebuchet MS",cursive,sans-serif;
+    background-color:#1a0033;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,.9) 1.5px, transparent 2px),
+      radial-gradient(circle at 70% 40%, rgba(255,255,255,.7) 1.2px, transparent 1.8px),
+      radial-gradient(circle at 45% 80%, rgba(0,240,255,.8) 1.5px, transparent 2px),
+      radial-gradient(circle at 90% 15%, rgba(255,230,0,.8) 1.5px, transparent 2px),
+      linear-gradient(160deg,#1a0033 0%, #3a0066 40%, #00204d 100%);
+    background-size:180px 180px, 220px 220px, 260px 260px, 300px 300px, 100% 100%;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  a{ color:#0033cc; }
+  a:visited{ color:var(--purple); }
+  a:hover{ color:var(--hot); }
+
+  /* ---- top marquee bar ---- */
+  .topbar{
+    background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan),var(--lime),var(--yeller),var(--pink));
+    background-size:200% 100%;
+    animation:rainbowmove 8s linear infinite;
+    color:#fff;
+    font-weight:bold;
+    text-shadow:2px 2px 0 #000, -1px -1px 0 #000;
+    border-bottom:4px double #fff;
+    padding:6px 0;
+    font-size:1.05rem;
+    letter-spacing:.5px;
+  }
+  @keyframes rainbowmove{ to{ background-position:200% 0; } }
+
+  /* ---- page wrapper ---- */
+  .shell{ max-width:980px; margin:0 auto; padding:0 12px 60px; }
+
+  header.hero{
+    text-align:center;
+    margin:26px 0 10px;
+    position:relative;
+  }
+  .glitter-title{
+    font-size:clamp(2rem,7vw,4.6rem);
+    line-height:1;
+    margin:.2em 0;
+    font-weight:900;
+    letter-spacing:-1px;
+    color:var(--yeller);
+    text-shadow:
+      0 0 4px #fff, 0 0 10px var(--pink), 0 0 20px var(--hot),
+      3px 3px 0 var(--purple), 6px 6px 0 rgba(0,0,0,.35);
+    animation:wiggle 1.6s ease-in-out infinite;
+  }
+  @keyframes wiggle{
+    0%,100%{ transform:rotate(-1.4deg) scale(1); }
+    50%{ transform:rotate(1.4deg) scale(1.02); }
+  }
+  .subtitle{
+    display:inline-block;
+    background:#000;
+    color:var(--lime);
+    padding:4px 14px;
+    border:2px solid var(--lime);
+    border-radius:20px;
+    font-size:.95rem;
+    font-family:"Courier New",monospace;
+    margin-top:6px;
+    box-shadow:0 0 12px var(--lime);
+  }
+  .blink{ animation:blink 1s steps(1) infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* typewriter */
+  .typebox{
+    margin:18px auto 8px;
+    max-width:760px;
+    background:rgba(0,0,0,.55);
+    border:3px groove var(--cyan);
+    border-radius:8px;
+    padding:12px 16px;
+    color:#eaffff;
+    font-family:"Courier New",monospace;
+    font-size:1.05rem;
+    min-height:2.6em;
+  }
+  .typebox .cursor{ color:var(--lime); animation:blink .8s steps(1) infinite; }
+
+  /* ---- generic panel ---- */
+  .panel{
+    background:var(--panel);
+    border:4px ridge var(--pink);
+    border-radius:10px;
+    box-shadow:0 0 0 3px #000, 6px 6px 0 rgba(0,0,0,.4);
+    padding:16px;
+    margin:24px 0;
+    position:relative;
+  }
+  .panel h2{
+    margin:-4px -4px 12px;
+    text-align:center;
+    font-size:1.5rem;
+    color:#fff;
+    background:linear-gradient(90deg,var(--purple),var(--hot),var(--pink));
+    padding:8px;
+    border-radius:6px;
+    text-shadow:2px 2px 0 #000;
+    letter-spacing:.5px;
+  }
+
+  hr.rainbow{
+    border:0; height:8px; margin:26px 0; border-radius:6px;
+    background:linear-gradient(90deg,red,orange,yellow,green,blue,indigo,violet,red);
+    background-size:200% 100%;
+    animation:rainbowmove 6s linear infinite;
+    box-shadow:0 0 10px rgba(255,255,255,.6);
+  }
+
+  /* ---- slideshow ---- */
+  .player{
+    position:relative;
+    background:#000;
+    border:6px inset #b0b0b0;
+    border-radius:6px;
+    padding:8px;
+  }
+  .stage{
+    position:relative;
+    width:100%;
+    aspect-ratio:1/1;
+    max-height:72vh;
+    overflow:hidden;
+    background:#111;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .stage img{
+    max-width:100%; max-height:100%;
+    display:block;
+    object-fit:contain;
+    transition:opacity .35s;
+  }
+  .stage img.fade{ opacity:0; }
+  .caption{
+    margin-top:8px;
+    background:linear-gradient(90deg,#000,#22003f,#000);
+    color:var(--yeller);
+    font-family:"Courier New",monospace;
+    text-align:center;
+    padding:8px 10px;
+    border:2px solid var(--cyan);
+    border-radius:4px;
+    font-size:.98rem;
+    min-height:2.6em;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .stage .stamp{
+    position:absolute; top:8px; left:8px;
+    background:var(--yeller);
+    color:#000; font-weight:bold; font-size:.8rem;
+    padding:2px 8px; border-radius:4px;
+    border:2px solid #000; transform:rotate(-4deg);
+    font-family:"Courier New",monospace;
+  }
+  .controls{
+    display:flex; gap:8px; justify-content:center; flex-wrap:wrap;
+    margin-top:10px;
+  }
+  .btn2k{
+    font-family:"Comic Sans MS",cursive;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:1rem;
+    color:#000;
+    padding:8px 16px;
+    border:3px outset #d9d9d9;
+    border-radius:6px;
+    background:linear-gradient(#ffffff,#c8c8c8);
+    box-shadow:2px 2px 0 rgba(0,0,0,.5);
+  }
+  .btn2k:active{ border-style:inset; transform:translate(1px,1px); }
+  .btn2k.pink{ background:linear-gradient(#ffd0f2,var(--pink)); }
+  .btn2k.cyan{ background:linear-gradient(#d0fbff,var(--cyan)); }
+  .btn2k.lime{ background:linear-gradient(#ecffc4,var(--lime)); }
+  .thumbs{
+    display:flex; gap:4px; overflow-x:auto; margin-top:10px; padding-bottom:4px;
+  }
+  .thumbs button{
+    flex:0 0 auto; padding:0; border:2px solid #555; background:#000; cursor:pointer;
+    border-radius:3px; line-height:0;
+  }
+  .thumbs button img{ width:78px; height:58px; object-fit:cover; display:block; }
+  .thumbs button.active{ border-color:var(--yeller); box-shadow:0 0 8px var(--yeller); }
+
+  /* ---- cast ---- */
+  .cast{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media(max-width:640px){ .cast{ grid-template-columns:1fr; } }
+  .card{
+    border:3px dashed var(--purple);
+    border-radius:10px;
+    padding:14px;
+    background:#fffdf7;
+  }
+  .card h3{ margin:0 0 6px; color:var(--hot); font-size:1.25rem; }
+  .card p{ margin:6px 0; font-size:.97rem; }
+  .badge{
+    display:inline-block; background:var(--lime); color:#000; font-weight:bold;
+    padding:1px 8px; border-radius:10px; border:2px solid #000; font-size:.78rem;
+    transform:rotate(-2deg);
+  }
+
+  /* ---- 2000s junk ---- */
+  .junkbox{ text-align:center; }
+  .counter{
+    display:inline-block;
+    background:#000; color:var(--lime);
+    font-family:"Courier New",monospace;
+    letter-spacing:6px;
+    font-size:1.6rem;
+    padding:6px 14px;
+    border:2px inset #444;
+    border-radius:4px;
+    margin:6px;
+    text-shadow:0 0 8px var(--lime);
+  }
+  .browserbadges span{
+    display:inline-block; margin:3px; padding:3px 8px; font-size:.72rem;
+    border:1px solid #999; background:#eee; color:#333; border-radius:3px;
+    font-family:Verdana,sans-serif;
+  }
+  .underconst{ font-size:.9rem; color:#c00; font-weight:bold; }
+  .strike{ text-decoration:line-through; }
+
+  .guestbook textarea{
+    width:100%; min-height:70px; font-family:"Comic Sans MS",cursive;
+    border:2px inset #ccc; border-radius:4px; padding:8px; font-size:.95rem;
+  }
+  .foot{
+    text-align:center; color:#d9b3ff; font-size:.8rem; margin-top:30px;
+    font-family:"Courier New",monospace;
+    line-height:1.7;
+  }
+  .foot a{ color:var(--cyan); }
+
+  /* sparkle trail + confetti canvas */
+  #fx{ position:fixed; inset:0; pointer-events:none; z-index:9999; }
+  .trail{ position:fixed; pointer-events:none; z-index:9998; font-size:20px; user-select:none; }
+  @keyframes trailpop{
+    0%{ transform:translate(-50%,-50%) scale(.4) rotate(0deg); opacity:1; }
+    100%{ transform:translate(-50%,-160%) scale(1.2) rotate(40deg); opacity:0; }
+  }
+
+  /* ---- a real marquee for flavor ---- */
+  marquee{ display:block; }
+
+  @media (prefers-reduced-motion: reduce){
+    .glitter-title,.topbar,hr.rainbow,.blink,.typebox .cursor{ animation:none !important; }
+  }
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<div class="topbar">
+  <marquee behavior="scroll" direction="left" scrollamount="6">★☆★ WELCOME 2 THE OFFICIAL 2026 RECAP PAGE of ALINA + COOKIE ★☆★ please sign the guestbook ★☆★</marquee>
+</div>
+
+<div class="shell">
+  <header class="hero">
+    <div style="font-size:.85rem;color:#ffb3e6;font-family:'Courier New',monospace;">est. 2026 &nbsp;&bull;&nbsp; last updated: <span id="lastupd">today</span></div>
+    <h1 class="glitter-title">HAPPY NEW YEAR!!!1!</h1>
+    <div class="subtitle">now loading the best year ever &hellip; <span class="blink">█</span></div>
+  </header>
+
+  <div class="typebox"><span id="typer"></span><span class="cursor">▌</span></div>
+
+  <hr class="rainbow" />
+
+  <!-- ================= CAST ================= -->
+  <div class="panel">
+    <h2>☆ THE CAST ☆</h2>
+    <div class="cast">
+      <div class="card">
+        <h3>Alina &ldquo;Puppy&rdquo; Nolte <span class="badge">MVP</span></h3>
+        <p>The main character. Professional Cookie wrangler, certified best person, and the one who somehow agreed to be stuck with me for another lap around the sun. 🐶💅</p>
+        <p style="font-size:.85rem;color:#777;">Fun fact: nickname &ldquo;Puppy&rdquo; finally has competition now that an actual puppy lives here.</p>
+      </div>
+      <div class="card">
+        <h3>Cookie 🍪 <span class="badge">8 mo</span></h3>
+        <p>Maltipoo. Ate one (1) shoe. Confirmed menace to society. Was tiny enough to fit in two hands and now runs this entire household.</p>
+        <p style="font-size:.85rem;color:#777;">Adopted at ~2 months old. Job title: Chief Chaos Officer.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rainbow" />
+
+  <!-- ================= SLIDESHOW ================= -->
+  <div class="panel">
+    <h2>📸 THE 2026 PHOTO ALBUM 📸</h2>
+    <div class="player">
+      <div class="stage" id="stage">
+        <span class="stamp" id="stamp">PHOTO 1/20</span>
+        <img id="bigpic" src="photos/01.jpg" alt="Alina holding baby Cookie" />
+      </div>
+      <div class="caption" id="caption">loading memories&hellip;</div>
+      <div class="controls">
+        <button class="btn2k" id="prev" aria-label="Previous photo">◄◄ prev</button>
+        <button class="btn2k lime" id="playpause">⏸ pause</button>
+        <button class="btn2k pink" id="next" aria-label="Next photo">next ►►</button>
+        <button class="btn2k cyan" id="rain">✨ MAKE IT RAIN ✨</button>
+      </div>
+      <div class="thumbs" id="thumbs" aria-label="Photo thumbnails"></div>
+    </div>
+    <p style="text-align:center;font-size:.82rem;color:#777;margin:10px 0 0;">tip: use ← → arrow keys &bull; auto-advances every few seconds &bull; yes it is very 2006 of me</p>
+  </div>
+
+  <hr class="rainbow" />
+
+  <!-- ================= YEAR IN REVIEW ================= -->
+  <div class="panel">
+    <h2>🏆 2026: THE NUMBERS 🏆</h2>
+    <ul style="line-height:1.9;font-size:1rem;">
+      <li>🛫 Flights taken: <strong>enough</strong> &mdash; pyramids were seen, cenotes were swam.</li>
+      <li>🐾 Puppies acquired: <strong>1</strong> (Cookie, grade A, 10/10 would adopt again).</li>
+      <li>🍕 Pizzas destroyed together: <strong>unverified, but a lot</strong>.</li>
+      <li>😴 Naps taken by Cookie: <strong>all of them</strong>.</li>
+      <li>❤️ Years of putting up with me: <strong>still counting, bless her</strong>.</li>
+      <li>🐈 Cat cameos: <strong>1</strong> (see photo 16, he is unbothered).</li>
+    </ul>
+  </div>
+
+  <hr class="rainbow" />
+
+  <!-- ================= GUESTBOOK ================= -->
+  <div class="panel guestbook">
+    <h2>✍️ SIGN THE GUESTBOOK ✍️</h2>
+    <p style="font-size:.92rem;">This is a real guestbook and definitely saves your message forever (it does not, but the vibes are immaculate).</p>
+    <textarea id="gb" placeholder="Dear Alina & Cookie, happy new year!! I promise to pet the dog..."></textarea>
+    <div class="controls" style="justify-content:flex-start;">
+      <button class="btn2k pink" id="sign">Sign it!! ★</button>
+      <span id="gbsaid" style="font-size:.85rem;color:#0a0;align-self:center;"></span>
+    </div>
+  </div>
+
+  <hr class="rainbow" />
+
+  <div class="panel junkbox">
+    <h2>~ classic web junk ~</h2>
+    <div>You are visitor number:</div>
+    <div class="counter" id="visits">0001337</div>
+    <div style="font-size:.85rem;">of people who love this dog.</div>
+    <p class="underconst">🚧 THIS PAGE IS ALWAYS UNDER CONSTRUCTION 🚧</p>
+    <div class="browserbadges">
+      <span>Best viewed in 800×600</span>
+      <span>Netscape Navigator 4.7</span>
+      <span>Internet Explorer 6</span>
+      <span>Made on a Pentium III</span>
+      <span>Sign my Guestbook!</span>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>© 2026 Zack, for Alina &amp; Cookie &mdash; all rights reserved, all snoots booped.</div>
+    <div>This page is part of the <span class="strike">Dogs of the Internet</span> webring 🐾</div>
+    <div><a href="/">← back to the boring grown-up website</a></div>
+    <div style="margin-top:8px;">Made with ❤️, Comic Sans, and an unhealthy amount of <span class="blink">✨</span></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- photos ---------- */
+  var photos = [
+    {src:"photos/01.jpg", cap:"July 2026 — the day we brought this tiny criminal home. Alina was already in love. Cookie was already plotting."},
+    {src:"photos/02.jpg", cap:"July 2026 — official puppy photo shoot. Cookie: 'I am small but I contain multitudes.'"},
+    {src:"photos/03.jpg", cap:"July 2026 — sploot level: expert. She is 2 months old and already lying flat like a rug."},
+    {src:"photos/04.jpg", cap:"September 2026 — zoomies in the grass. She has discovered the outdoors and it has no idea what hit it."},
+    {src:"photos/05.jpg", cap:"July 2026 — belly-up, zero shame. This is the pose of a dog who knows she runs the place."},
+    {src:"photos/06.jpg", cap:"November 2026 — nine months of walks and she still pulls on the leash like it's her first day on earth."},
+    {src:"photos/07.jpg", cap:"November 2026 — Cookie in a tote bag, living the Barcelona dream. Very chic. Very unbothered."},
+    {src:"photos/08.jpg", cap:"November 2026 — the 'flat dog on the pavement' is her signature move. She does it for the aesthetic."},
+    {src:"photos/09.jpg", cap:"March 2026 — Alina in a cenote. Fifty shades of turquoise, one hundred percent brave."},
+    {src:"photos/10.jpg", cap:"March 2026 — Chichén Itzá with my favorite person. The pyramid had to share the frame with the actual attraction."},
+    {src:"photos/11.jpg", cap:"March 2026 — 'we climbed a pyramid' selfie. We did not climb it. Don't tell anyone."},
+    {src:"photos/12.jpg", cap:"June 2026 — rainbow appeared, Alina showed up in it, photographer got lucky. No filters, just vibes."},
+    {src:"photos/13.jpg", cap:"June 2026 — the castle kiss. Somewhere a direct-to-DVD rom-com is filming this exact scene."},
+    {src:"photos/14.jpg", cap:"January 2026 — pizza date era. The year started on the right note and the right crust."},
+    {src:"photos/15.jpg", cap:"2026 — the squad. Cookie is napping somewhere or she'd be front and center stealing the shot."},
+    {src:"photos/16.jpg", cap:"2026 — cat cameo. He does not know he is on the internet. He does not care."},
+    {src:"photos/17.jpg", cap:"October 2026 — Cookie burrito. Wrapped, cozy, ready for a 14-hour nap at 9 AM."},
+    {src:"photos/18.jpg", cap:"August 2026 — Alina + Cookie, conked out. Two best friends, one bed, infinite loyalty."},
+    {src:"photos/19.jpg", cap:"August 2026 — 'five more minutes.' Cookie has absorbed Alina's nap energy and will never give it back."},
+    {src:"photos/20.jpg", cap:"July 2026 — me and the dog. I have been demoted to 'Cookie's second favorite human.' I accept my fate."}
+  ];
+
+  var idx = 0, timer = null, playing = true, INTERVAL = 4200;
+  var bigpic = document.getElementById('bigpic');
+  var cap = document.getElementById('caption');
+  var stage = document.getElementById('stage');
+  var stamp = document.getElementById('stamp');
+  var thumbsWrap = document.getElementById('thumbs');
+  var playBtn = document.getElementById('playpause');
+
+  /* preload */
+  photos.forEach(function(p){ var i=new Image(); i.src=p.src; });
+
+  /* build thumbs */
+  photos.forEach(function(p, i){
+    var b = document.createElement('button');
+    b.setAttribute('aria-label','Photo '+(i+1));
+    var im = document.createElement('img');
+    im.src = p.src; im.alt = ''; im.loading = 'lazy';
+    b.appendChild(im);
+    b.addEventListener('click', function(){ show(i); restart(); });
+    thumbsWrap.appendChild(b);
+  });
+  var thumbBtns = thumbsWrap.querySelectorAll('button');
+
+  function show(i){
+    idx = (i + photos.length) % photos.length;
+    bigpic.classList.add('fade');
+    bigpic.onload = function(){ bigpic.classList.remove('fade'); bigpic.onload=null; };
+    bigpic.src = photos[idx].src;
+    bigpic.alt = photos[idx].cap;
+    cap.textContent = photos[idx].cap;
+    stamp.textContent = 'PHOTO '+(idx+1)+'/'+photos.length;
+    thumbBtns.forEach(function(b,bi){ b.classList.toggle('active', bi===idx); });
+  }
+  function next(){ show(idx+1); }
+  function prev(){ show(idx-1); }
+  function restart(){ if(timer){ clearInterval(timer); timer=null; } if(playing){ timer=setInterval(next, INTERVAL); } }
+  function togglePlay(){
+    playing = !playing;
+    playBtn.textContent = playing ? '⏸ pause' : '▶ play';
+    restart();
+  }
+
+  document.getElementById('next').addEventListener('click', function(){ next(); restart(); });
+  document.getElementById('prev').addEventListener('click', function(){ prev(); restart(); });
+  playBtn.addEventListener('click', togglePlay);
+  document.getElementById('rain').addEventListener('click', function(){ burst(140); });
+
+  stage.addEventListener('mouseenter', function(){ if(timer){ clearInterval(timer); timer=null; } });
+  stage.addEventListener('mouseleave', restart);
+  document.addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight'){ next(); restart(); }
+    if(e.key==='ArrowLeft'){ prev(); restart(); }
+  });
+
+  show(0);
+  restart();
+
+  /* ---------- typewriter intro ---------- */
+  var msg = "hey. it's new year's and instead of a card, i made you a whole 2000s-style website. yeah. i went THERE. now scroll, look at our dog, and count your blessings (there is one blessing and she is fluffy).";
+  var target = document.getElementById('typer');
+  var ti = 0;
+  (function typeIt(){
+    if(ti <= msg.length){
+      target.textContent = msg.slice(0, ti);
+      ti++;
+      setTimeout(typeIt, 22 + Math.random()*35);
+    }
+  })();
+
+  /* ---------- visitor counter ---------- */
+  var counterEl = document.getElementById('visits');
+  var base = 1337 + Math.floor(Math.random()*40);
+  (function countUp(){
+    var cur = 0;
+    var step = function(){
+      cur += Math.max(1, Math.floor(base/60));
+      if(cur >= base){ counterEl.textContent = String(base).padStart(7,'0'); return; }
+      counterEl.textContent = String(cur).padStart(7,'0');
+      requestAnimationFrame(function(){ setTimeout(step, 40); });
+    };
+    step();
+  })();
+
+  document.getElementById('lastupd').textContent = new Date().toLocaleDateString();
+
+  /* ---------- guestbook (local only, it's a joke) ---------- */
+  var gb = document.getElementById('gb');
+  document.getElementById('sign').addEventListener('click', function(){
+    var said = document.getElementById('gbsaid');
+    if(gb.value.trim()){
+      said.textContent = 'thanks!! signed with love 💖 (not really saved, but the thought counts)';
+      burst(40);
+      gb.value = '';
+    } else {
+      said.textContent = 'you gotta write somethin first!!';
+    }
+  });
+
+  /* ---------- cursor trail: hearts + paws ---------- */
+  var glyphs = ['💖','🐾','✨','🐶','⭐','🩷','🍪'];
+  var last = 0;
+  document.addEventListener('mousemove', function(e){
+    var now = Date.now();
+    if(now - last < 55) return;
+    last = now;
+    var s = document.createElement('span');
+    s.className = 'trail';
+    s.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+    s.style.left = e.clientX + 'px';
+    s.style.top  = e.clientY + 'px';
+    s.style.fontSize = (14 + Math.random()*12) + 'px';
+    s.style.animation = 'trailpop .9s ease-out forwards';
+    document.body.appendChild(s);
+    setTimeout(function(){ s.remove(); }, 900);
+  }, {passive:true});
+
+  /* ---------- confetti / sparkle canvas ---------- */
+  var cv = document.getElementById('fx');
+  var ctx = cv.getContext('2d');
+  var W, H, parts = [];
+  function resize(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  resize(); addEventListener('resize', resize);
+
+  var COLORS = ['#ff4fd8','#00f0ff','#9dff00','#ffe600','#7a00ff','#ff008c','#ffffff'];
+  function makePart(x,y,burstMode){
+    return {
+      x: x, y: y,
+      vx: burstMode ? (Math.random()-.5)*9 : (Math.random()-.5)*1.2,
+      vy: burstMode ? (Math.random()*-9 - 2) : (1 + Math.random()*1.6),
+      g: burstMode ? .22 : 0,
+      size: 3 + Math.random()*5,
+      color: COLORS[Math.floor(Math.random()*COLORS.length)],
+      rot: Math.random()*6.28,
+      vr: (Math.random()-.5)*.3,
+      life: burstMode ? 140 + Math.random()*60 : Infinity,
+      age: 0
+    };
+  }
+  function burst(n){
+    for(var i=0;i<n;i++){
+      parts.push(makePart(innerWidth/2, innerHeight*0.35, true));
+    }
+  }
+
+  /* gentle ambient sparkle */
+  setInterval(function(){
+    if(parts.length < 120) parts.push(makePart(Math.random()*W, -10, false));
+  }, 260);
+
+  function tick(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=parts.length-1;i>=0;i--){
+      var p = parts[i];
+      p.vy += p.g;
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.age++;
+      if(p.y > H + 20 || p.age > p.life){
+        parts.splice(i,1); continue;
+      }
+      ctx.save();
+      ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = p.life===Infinity ? .85 : Math.max(0, 1 - p.age/p.life);
+      ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.62);
+      ctx.restore();
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+  /* little welcome burst */
+  setTimeout(function(){ burst(90); }, 500);
+})();
+</script>
+</body>
+</html>
